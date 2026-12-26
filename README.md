@@ -2,6 +2,8 @@
 
 # skillbench
 
+**[Live site →](https://enoch-nemili.github.io/skillbench/)**
+
 [![CI](https://github.com/Enoch-Nemili/skillbench/actions/workflows/ci.yml/badge.svg)](https://github.com/Enoch-Nemili/skillbench/actions/workflows/ci.yml)
 
 **Agent Skills that come with evidence.**
