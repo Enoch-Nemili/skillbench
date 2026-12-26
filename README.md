@@ -1,8 +1,15 @@
-![skillbench](docs/social-preview.png)
+<!-- top -->
+<a href="https://enoch-nemili.github.io/skillbench/"><img src="docs/social-preview.png" alt="skillbench" width="100%"></a>
 
 # skillbench
 
-**[Live site →](https://enoch-nemili.github.io/skillbench/)**
+Do instruction packs (“skills”) really make AI agents better at their job? This tests it.
+
+**Result:** with the debugging skill, the AI wrote a proper failing test 6 times out of 6, and never without it.
+
+**[Open the website](https://enoch-nemili.github.io/skillbench/)** · [All my projects](https://enoch-nemili.github.io/)
+
+---
 
 [![CI](https://github.com/Enoch-Nemili/skillbench/actions/workflows/ci.yml/badge.svg)](https://github.com/Enoch-Nemili/skillbench/actions/workflows/ci.yml)
 
