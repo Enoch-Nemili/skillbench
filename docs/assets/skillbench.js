@@ -1,0 +1,8 @@
+(() => {
+  const $ = s => document.querySelector(s), esc = s => s.replace(/[<&]/g, c => ({ "<": "&lt;", "&": "&amp;" })[c]);
+  const BAD = `---\nname: Score_Search\ndescription: Helps with search.\nauthor: me\nmetadata:\n  version: 1.0\n---\n# Score a search system\n\nRun \`scripts/score.py\` on the labeled questions,\nthen compare with the old results.\n`;
+  const GOOD = `---\nname: score-search\ndescription: Scores a search system with hit@1, recall and MRR. Use when the user asks whether a search or RAG change made results better.\nmetadata:\n  author: me\n  version: "1.0"\n---\n# Score a search system\n\nRun \`scripts/score.py\` on the labeled questions,\nthen compare with the old results.\n`;
+  const t = $("#s-in"), f = $("#s-folder"), x = $("#s-files");
+  function go() { const r = SB.lint(t.value, f.value.trim(), x.value.split(/[,\s]+/).filter(Boolean), jsyaml), e = r.filter(i => i.code[0] === "E").length, w = r.length - e; $("#s-verd").textContent = e ? "An agent may refuse this skill" : w ? "Loads, but could be better" : "Ready to use"; $("#s-verd").className = "verd " + (e ? "bad" : w ? "warn" : "good"); $("#s-count").textContent = `${e} error${e === 1 ? "" : "s"}, ${w} warning${w === 1 ? "" : "s"}`; $("#s-out").innerHTML = r.map(i => `<li class="${i.code[0]}"><b>${i.code}</b><span>${esc(i.message)}${i.line ? ` (line ${i.line})` : ""}</span></li>`).join("") || "<li><b>OK</b><span>Every check passes.</span></li>"; }
+  [t, f, x].forEach(e => e.oninput = go); $("#s-bad").onclick = () => { t.value = BAD; f.value = "score-search"; x.value = ""; go(); }; $("#s-fix").onclick = () => { t.value = GOOD; f.value = "score-search"; x.value = "scripts/score.py"; go(); }; $("#s-bad").click();
+})();
